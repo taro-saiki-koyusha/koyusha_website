@@ -8,36 +8,93 @@ export type News = {
 };
 
 export default async function Home() {
-  const data = await client.getList<News>({ endpoint: "news" });
+  // お知らせを最新3件だけ取得するように設定
+  const data = await client.getList<News>({ 
+    endpoint: "news",
+    queries: { limit: 3 }
+  });
 
   return (
-    <main className="flex min-h-screen flex-col items-center p-24 bg-white">
-      <h1 className="text-4xl font-bold text-blue-600 mb-12">
-        有限会社コウユウ社
-      </h1>
-
-      <section className="w-full max-w-2xl bg-gray-50 p-8 rounded-xl shadow-sm border border-gray-100">
-        <h2 className="text-2xl font-bold text-gray-800 mb-6 pb-2 border-b-2 border-blue-100">
-          最新のお知らせ
-        </h2>
-        
-        <ul className="space-y-6">
-          {data.contents.map((news) => (
-            <li key={news.id} className="pb-6 border-b border-gray-200 border-dashed last:border-0 last:pb-0">
-              <div className="text-sm text-gray-500 mb-2">
-                {new Date(news.publishedAt).toLocaleDateString('ja-JP')}
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                {news.title}
-              </h3>
-              <div
-                className="prose prose-sm text-gray-600"
-                dangerouslySetInnerHTML={{ __html: news.content }}
-              />
-            </li>
-          ))}
-        </ul>
+    <div className="flex flex-col items-center w-full">
+      
+      {/* メインビジュアル（ヒーローセクション） */}
+      <section className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 py-32 text-center px-4">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">
+          テクノロジーと農業で、<br className="md:hidden" />新たな価値を創造する
+        </h1>
+        <p className="text-blue-100 text-lg md:text-xl max-w-2xl mx-auto">
+          システム開発の確かな技術力と、持続可能な農業生産を通じて、地域社会と未来に貢献します。
+        </p>
       </section>
-    </main>
+
+      <div className="w-full max-w-5xl mx-auto px-4 py-16 space-y-24">
+        
+        {/* お知らせセクション（microCMS連携） */}
+        <section id="news" className="w-full scroll-mt-24">
+          <div className="flex items-end justify-between mb-8 border-b-2 border-gray-200 pb-2">
+            <h2 className="text-3xl font-bold text-gray-800">最新のお知らせ</h2>
+          </div>
+          <ul className="space-y-6">
+            {data.contents.map((news) => (
+              <li key={news.id} className="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition">
+                <div className="text-sm text-blue-600 font-semibold mb-2">
+                  {new Date(news.publishedAt).toLocaleDateString('ja-JP')}
+                </div>
+                <h3 className="text-xl font-bold text-gray-800 mb-3">{news.title}</h3>
+                <div
+                  className="prose prose-sm text-gray-600 line-clamp-2"
+                  dangerouslySetInnerHTML={{ __html: news.content }}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 事業内容セクション */}
+        <section id="business" className="w-full scroll-mt-24">
+          <h2 className="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-gray-200 pb-2">事業内容</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+              <div className="text-4xl mb-4">💻</div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">システム開発・ITコンサルティング</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Java、Spring Boot、Python等を用いた業務システムの設計・開発から、AWSを活用したインフラ構築まで、要件に合わせた最適なソリューションを提供します。
+              </p>
+            </div>
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+              <div className="text-4xl mb-4">🌾</div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">農業生産・スマート農業</h3>
+              <p className="text-gray-600 leading-relaxed">
+                新潟県柏崎市の豊かな自然を活かし、「新之助」や「コシヒカリ」などの高品質な水稲栽培を行っています。IT技術を活用したデータ駆動型の農業経営を実践しています。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 会社概要セクション */}
+        <section id="company" className="w-full scroll-mt-24">
+          <h2 className="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-gray-200 pb-2">会社概要</h2>
+          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <table className="w-full text-left border-collapse">
+              <tbody>
+                <tr className="border-b border-gray-100">
+                  <th className="w-1/3 py-4 px-6 bg-gray-50 text-gray-700 font-semibold">会社名</th>
+                  <td className="py-4 px-6 text-gray-600">有限会社コウユウ社</td>
+                </tr>
+                <tr className="border-b border-gray-100">
+                  <th className="py-4 px-6 bg-gray-50 text-gray-700 font-semibold">代表者</th>
+                  <td className="py-4 px-6 text-gray-600">代表取締役　齋木 太郎</td>
+                </tr>
+                <tr className="border-b border-gray-100">
+                  <th className="py-4 px-6 bg-gray-50 text-gray-700 font-semibold">所在地</th>
+                  <td className="py-4 px-6 text-gray-600">〒949-4127 新潟県柏崎市西山町鎌田1528</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
   );
 }
