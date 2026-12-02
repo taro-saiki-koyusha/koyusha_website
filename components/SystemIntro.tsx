@@ -18,6 +18,7 @@ export type SystemIntroProps = {
   features: Feature[];
   users: { title: string; description: string }[];
   points: { title: string; description: string }[];
+  gallery?: { src: string; alt: string; title: string; description: string }[];
 };
 
 export default function SystemIntro({
@@ -32,6 +33,7 @@ export default function SystemIntro({
   features,
   users,
   points,
+  gallery = [],
 }: SystemIntroProps) {
   return (
     <div className="flex flex-col items-center w-full">
@@ -108,6 +110,27 @@ export default function SystemIntro({
             ))}
           </div>
         </section>
+
+        {/* 画面サンプル（PC表示） */}
+        {gallery.length > 0 && (
+          <section>
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-gray-200 pb-2">画面サンプル</h2>
+            <div className="space-y-12">
+              {gallery.map((g) => (
+                <figure key={g.src}>
+                  <h3 className="text-xl font-bold text-gray-800 mb-2">{g.title}</h3>
+                  <p className="text-gray-600 leading-relaxed mb-6">{g.description}</p>
+                  <div className="rounded-xl border border-gray-200 bg-white shadow-md overflow-hidden">
+                    <img src={g.src} alt={g.alt} className="w-full h-auto block" loading="lazy" />
+                  </div>
+                  <figcaption className="text-xs text-gray-500 mt-3 text-center">
+                    ※サンプル画面です。氏名・地番・面積等は架空の値です。
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* 利用者 */}
         <section>
