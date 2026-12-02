@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -37,10 +38,11 @@ export default function RootLayout({
             </div>
 
             <nav className="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
-              <a href="#" className="hover:text-blue-600 transition">ホーム</a>
-              <a href="#news" className="hover:text-blue-600 transition">お知らせ</a>
-              <a href="#business" className="hover:text-blue-600 transition">事業内容</a>
-              <a href="#company" className="hover:text-blue-600 transition">会社概要</a>
+              <Link href="/" className="hover:text-blue-600 transition">ホーム</Link>
+              <Link href="/#news" className="hover:text-blue-600 transition">お知らせ</Link>
+              <Link href="/#business" className="hover:text-blue-600 transition">事業内容</Link>
+              <Link href="/#systems" className="hover:text-blue-600 transition">開発実績</Link>
+              <Link href="/#company" className="hover:text-blue-600 transition">会社概要</Link>
             </nav>
           </div>
         </header>

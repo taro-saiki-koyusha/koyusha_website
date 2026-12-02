@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { client } from "../libs/microcms";
 
 export type News = {
@@ -68,6 +69,35 @@ export default async function Home() {
                 新潟県柏崎市の豊かな自然を活かし、「新之助」や「コシヒカリ」などの高品質な水稲栽培を行っています。IT技術を活用したデータ駆動型の農業経営を実践しています。
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* 開発実績セクション */}
+        <section id="systems" className="w-full scroll-mt-24">
+          <h2 className="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-gray-200 pb-2">開発実績</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <Link
+              href="/systems/subsidy"
+              className="group bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition block"
+            >
+              <div className="text-sm text-green-600 font-semibold mb-2">交付金申請支援</div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">交付金申請支援システム</h3>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                多面的機能支払交付金の活動記録・作業実績・報酬額をスマートフォンで管理。支払区分別の集計や予算残額の把握を自動化し、活動組織の事務負担を軽くします。
+              </p>
+              <span className="text-blue-600 font-semibold group-hover:underline">詳しく見る →</span>
+            </Link>
+            <Link
+              href="/systems/farming"
+              className="group bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition block"
+            >
+              <div className="text-sm text-amber-600 font-semibold mb-2">農業支援</div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">営農管理システム</h3>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                農作業の予定・お知らせ・よく使う情報をひとつのダッシュボードに集約。メンバー全員が同じ情報を見ながら動ける、農業法人のための営農管理システムです。
+              </p>
+              <span className="text-blue-600 font-semibold group-hover:underline">詳しく見る →</span>
+            </Link>
           </div>
         </section>
 
