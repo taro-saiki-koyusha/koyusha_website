@@ -4,6 +4,7 @@ export type Feature = {
   icon: string;
   title: string;
   description: string;
+  group?: string;
 };
 
 export type SystemIntroProps = {
@@ -13,6 +14,7 @@ export type SystemIntroProps = {
   lead: string;
   gradient: string;
   accentText: string;
+  accentBar?: string;
   image: { src: string; alt: string };
   problems: string[];
   features: Feature[];
@@ -21,6 +23,15 @@ export type SystemIntroProps = {
   gallery?: { src: string; alt: string; title: string; description: string }[];
 };
 
+function groupFeatures(features: Feature[]): [string, Feature[]][] {
+  const groups = new Map<string, Feature[]>();
+  for (const f of features) {
+    const key = f.group ?? "";
+    groups.set(key, [...(groups.get(key) ?? []), f]);
+  }
+  return [...groups.entries()];
+}
+
 export default function SystemIntro({
   category,
   name,
@@ -28,6 +39,7 @@ export default function SystemIntro({
   lead,
   gradient,
   accentText,
+  accentBar = "bg-blue-600",
   image,
   problems,
   features,
@@ -100,12 +112,24 @@ export default function SystemIntro({
         {/* 主な機能 */}
         <section>
           <h2 className="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-gray-200 pb-2">主な機能</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((f) => (
-              <div key={f.title} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                <div className="text-3xl mb-3">{f.icon}</div>
-                <h3 className="text-lg font-bold text-gray-800 mb-2">{f.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{f.description}</p>
+          <div className="space-y-10">
+            {groupFeatures(features).map(([group, items]) => (
+              <div key={group || "all"}>
+                {group && (
+                  <h3 className="text-xl font-bold text-gray-700 mb-4 flex items-center gap-2">
+                    <span className={`inline-block w-1.5 h-6 rounded ${accentBar}`} />
+                    {group}
+                  </h3>
+                )}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {items.map((f) => (
+                    <div key={f.title} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                      <div className="text-3xl mb-3">{f.icon}</div>
+                      <h4 className="text-lg font-bold text-gray-800 mb-2">{f.title}</h4>
+                      <p className="text-gray-600 text-sm leading-relaxed">{f.description}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
