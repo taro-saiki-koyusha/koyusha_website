@@ -19,7 +19,7 @@ export default async function Home() {
     <div className="flex flex-col items-center w-full">
       
       {/* メインビジュアル（ヒーローセクション） */}
-      <section className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 py-32 text-center px-4">
+      <section className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 py-16 md:py-20 text-center px-4">
         <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">
           テクノロジーと農業で、<br className="md:hidden" />新たな価値を創造する
         </h1>
