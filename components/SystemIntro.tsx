@@ -124,7 +124,7 @@ export default function SystemIntro({
                     <img src={g.src} alt={g.alt} className="w-full h-auto block" loading="lazy" />
                   </div>
                   <figcaption className="text-xs text-gray-500 mt-3 text-center">
-                    ※サンプル画面です。氏名・地名・地番・面積等はすべて架空のもので、地図もイメージです。
+                    ※サンプル画面です。氏名・地番・面積等は架空の値です。
                   </figcaption>
                 </figure>
               ))}
