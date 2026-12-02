@@ -50,7 +50,7 @@ export default function SystemIntro({
   return (
     <div className="flex flex-col items-center w-full">
       {/* ヒーロー */}
-      <section className={`w-full bg-gradient-to-r ${gradient} py-20 px-4`}>
+      <section className={`w-full bg-gradient-to-r ${gradient} py-10 md:py-12 px-4`}>
         <div className="max-w-5xl mx-auto">
           <nav className="text-sm text-white/80 mb-6">
             <Link href="/" className="hover:text-white transition">ホーム</Link>
