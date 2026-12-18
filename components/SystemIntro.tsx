@@ -20,7 +20,7 @@ export type SystemIntroProps = {
   features: Feature[];
   users: { title: string; description: string }[];
   points: { title: string; description: string }[];
-  gallery?: { src: string; alt: string; title: string; description: string }[];
+  gallery?: { src: string; alt: string; title: string; description: string; note?: string }[];
 };
 
 function groupFeatures(features: Feature[]): [string, Feature[]][] {
@@ -148,7 +148,7 @@ export default function SystemIntro({
                     <img src={g.src} alt={g.alt} className="w-full h-auto block" loading="lazy" />
                   </div>
                   <figcaption className="text-xs text-gray-500 mt-3 text-center">
-                    ※サンプル画面です。氏名・地番・面積等は架空の値です。
+                    {g.note ?? "※サンプル画面です。氏名・地番・面積等は架空の値です。"}
                   </figcaption>
                 </figure>
               ))}
