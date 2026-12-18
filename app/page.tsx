@@ -42,10 +42,12 @@ export default async function Home() {
                   {new Date(news.publishedAt).toLocaleDateString('ja-JP')}
                 </div>
                 <h3 className="text-xl font-bold text-gray-800 mb-3">{news.title}</h3>
-                <div
-                  className="prose prose-sm text-gray-600 line-clamp-2"
-                  dangerouslySetInnerHTML={{ __html: news.content }}
-                />
+                {news.content && (
+                  <div
+                    className="prose prose-sm text-gray-600 line-clamp-2"
+                    dangerouslySetInnerHTML={{ __html: news.content }}
+                  />
+                )}
               </li>
             ))}
           </ul>
