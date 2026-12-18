@@ -160,7 +160,7 @@ export default function ContactForm() {
               rows={10}
               value={values[f.key]}
               onChange={(e) => update(f.key, e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           ) : (
             <input
@@ -169,7 +169,7 @@ export default function ContactForm() {
               value={values[f.key]}
               onChange={(e) => update(f.key, e.target.value)}
               autoComplete={f.key === "email" ? "email" : f.key === "name" ? "name" : "organization"}
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           )}
           {errors[f.key] && <p className="text-sm text-red-600 mt-2">{errors[f.key]}</p>}
