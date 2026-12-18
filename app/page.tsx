@@ -98,6 +98,17 @@ export default async function Home() {
               </p>
               <span className="text-blue-600 font-semibold group-hover:underline">詳しく見る →</span>
             </Link>
+            <Link
+              href="/systems/election"
+              className="group bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition block"
+            >
+              <div className="text-sm text-indigo-700 font-semibold mb-2">選挙・後援会支援</div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">選挙管理システム</h3>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                後援会の名簿・行事・あいさつ回りから、告示日に向けた工程表、組織図、ボランティア、SNS、会計までをひとつに。陣営の仕事を全員で共有できる選挙管理システムです。
+              </p>
+              <span className="text-blue-600 font-semibold group-hover:underline">詳しく見る →</span>
+            </Link>
           </div>
         </section>
 
