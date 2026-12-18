@@ -43,6 +43,7 @@ export default function RootLayout({
               <Link href="/#business" className="hover:text-blue-600 transition">事業内容</Link>
               <Link href="/#systems" className="hover:text-blue-600 transition">開発実績</Link>
               <Link href="/#company" className="hover:text-blue-600 transition">会社概要</Link>
+              <Link href="/contact" className="hover:text-blue-600 transition">お問い合わせ</Link>
             </nav>
           </div>
         </header>
