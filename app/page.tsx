@@ -54,7 +54,7 @@ export default async function Home() {
         {/* 事業内容セクション */}
         <section id="business" className="w-full scroll-mt-24">
           <h2 className="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-gray-200 pb-2">事業内容</h2>
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
               <div className="text-4xl mb-4">💻</div>
               <h3 className="text-2xl font-bold text-gray-800 mb-4">システム開発・ITコンサルティング</h3>
@@ -67,6 +67,13 @@ export default async function Home() {
               <h3 className="text-2xl font-bold text-gray-800 mb-4">農業生産・スマート農業</h3>
               <p className="text-gray-600 leading-relaxed">
                 新潟県柏崎市の豊かな自然を活かし、「新之助」や「コシヒカリ」などの高品質な水稲栽培を行っています。IT技術を活用したデータ駆動型の農業経営を実践しています。
+              </p>
+            </div>
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+              <div className="text-4xl mb-4">🎓</div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">ITセミナー・人材育成</h3>
+              <p className="text-gray-600 leading-relaxed">
+                システム開発の現場で培った経験をもとに、プログラミング、AI活用、ITの基礎知識に関するセミナーや研修を行っています。参加者のレベルや目的に合わせて、内容をカスタマイズします。
               </p>
             </div>
           </div>
