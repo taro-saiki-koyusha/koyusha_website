@@ -134,6 +134,10 @@ export default async function Home() {
                   <td className="py-4 px-6 text-gray-600">代表取締役　齋木 太郎</td>
                 </tr>
                 <tr className="border-b border-gray-100">
+                  <th className="py-4 px-6 bg-gray-50 text-gray-700 font-semibold">設立年月</th>
+                  <td className="py-4 px-6 text-gray-600">1995年9月29日</td>
+                </tr>
+                <tr className="border-b border-gray-100">
                   <th className="py-4 px-6 bg-gray-50 text-gray-700 font-semibold">所在地</th>
                   <td className="py-4 px-6 text-gray-600">〒949-4127 新潟県柏崎市西山町鎌田1528</td>
                 </tr>
