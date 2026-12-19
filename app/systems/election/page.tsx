@@ -216,6 +216,14 @@ export default function ElectionSystemPage() {
       ]}
       gallery={[
         {
+          src: "/images/systems/election-pc-dashboard.webp",
+          alt: "選挙管理システムのPC版ダッシュボード画面（サンプル）",
+          title: "PC版のダッシュボード",
+          description:
+            "パソコンでは、上部のメニューから全機能にすぐ移動できます。ダッシュボードでは、いまの期間と告示までの日数、後援会員数と目標、次の予定、準備の状況や分野ごとの進み具合、地区別の会員数までを一画面で確認できます。",
+          note: "※サンプル画面です。氏名・人数・地区名・日付等はすべて架空のものです。",
+        },
+        {
           src: "/images/systems/election-org-task.webp",
           alt: "選挙管理システムの組織図と工程表の画面（サンプル）",
           title: "組織図と工程表",
