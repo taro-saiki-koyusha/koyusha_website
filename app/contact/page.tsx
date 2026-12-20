@@ -14,8 +14,8 @@ export default function ContactPage() {
         <h1 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">お問い合わせ</h1>
       </section>
 
-      <div className="max-w-3xl mx-auto px-4 py-16">
-        <div className="text-center text-gray-600 leading-loose mb-12">
+      <div className="max-w-3xl mx-auto px-4 py-10 md:py-14">
+        <div className="text-center text-gray-600 leading-loose mb-8 md:mb-12">
           <p>
             弊社にご関心をお持ちいただきまして、誠にありがとうございます。
             <br className="hidden md:inline" />

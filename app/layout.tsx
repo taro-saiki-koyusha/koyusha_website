@@ -52,7 +52,7 @@ export default function RootLayout({
         <main>{children}</main>
 
         {/* フッター */}
-        <footer className="bg-gray-800 text-white py-8 mt-20">
+        <footer className="bg-gray-800 text-white py-6 mt-12 md:mt-20">
           <div className="max-w-5xl mx-auto px-4 text-center text-sm text-gray-400">
             <p>&copy; {new Date().getFullYear()} Koyusha Co., Ltd. All rights reserved.</p>
           </div>
