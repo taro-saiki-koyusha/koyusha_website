@@ -69,11 +69,11 @@ export default function SystemIntro({
         </div>
       </section>
 
-      <div className="w-full max-w-5xl mx-auto px-4 py-16 space-y-24">
+      <div className="w-full max-w-5xl mx-auto px-4 py-10 md:py-14 space-y-12 md:space-y-16">
         {/* 概要と画面サンプル */}
         <section className="grid md:grid-cols-5 gap-10 items-start">
           <div className="md:col-span-3">
-            <h2 className="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-gray-200 pb-2">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-5 md:mb-8 border-b-2 border-gray-200 pb-2">
               {name}とは
             </h2>
             <h3 className="text-xl font-bold text-gray-800 mb-4">こんな課題はありませんか？</h3>
@@ -111,8 +111,8 @@ export default function SystemIntro({
 
         {/* 主な機能 */}
         <section>
-          <h2 className="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-gray-200 pb-2">主な機能</h2>
-          <div className="space-y-10">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-5 md:mb-8 border-b-2 border-gray-200 pb-2">主な機能</h2>
+          <div className="space-y-6 md:space-y-10">
             {groupFeatures(features).map(([group, items]) => (
               <div key={group || "all"}>
                 {group && (
@@ -138,8 +138,8 @@ export default function SystemIntro({
         {/* 画面サンプル（PC表示） */}
         {gallery.length > 0 && (
           <section>
-            <h2 className="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-gray-200 pb-2">画面サンプル</h2>
-            <div className="space-y-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-5 md:mb-8 border-b-2 border-gray-200 pb-2">画面サンプル</h2>
+            <div className="space-y-8 md:space-y-12">
               {gallery.map((g) => (
                 <figure key={g.src}>
                   <h3 className="text-xl font-bold text-gray-800 mb-2">{g.title}</h3>
@@ -158,14 +158,14 @@ export default function SystemIntro({
 
         {/* 利用者 */}
         <section>
-          <h2 className="text-3xl font-bold text-gray-800 mb-8 border-b-2 border-gray-200 pb-2">ご利用いただく方</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-5 md:mb-8 border-b-2 border-gray-200 pb-2">ご利用いただく方</h2>
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
             <table className="w-full text-left border-collapse">
               <tbody>
                 {users.map((u, i) => (
                   <tr key={u.title} className={i < users.length - 1 ? "border-b border-gray-100" : ""}>
-                    <th className="w-1/3 py-4 px-6 bg-gray-50 text-gray-700 font-semibold align-top">{u.title}</th>
-                    <td className="py-4 px-6 text-gray-600">{u.description}</td>
+                    <th className="w-1/3 py-3 px-4 md:py-4 md:px-6 bg-gray-50 text-gray-700 font-semibold align-top">{u.title}</th>
+                    <td className="py-3 px-4 md:py-4 md:px-6 text-gray-600">{u.description}</td>
                   </tr>
                 ))}
               </tbody>
@@ -174,7 +174,7 @@ export default function SystemIntro({
         </section>
 
         {/* お問い合わせ導線 */}
-        <section className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 md:p-12 text-center">
+        <section className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-12 text-center">
           <h2 className="text-2xl font-bold text-gray-800 mb-4">導入・カスタマイズのご相談</h2>
           <p className="text-gray-600 leading-relaxed max-w-2xl mx-auto mb-8">
             組織の規模や運用ルールに合わせた画面・帳票のカスタマイズにも対応します。
